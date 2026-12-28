@@ -31,6 +31,7 @@ const categories = [
   { id:'graphic-design', slug:'graphic-design', name:{en:'Graphic Design',fr:'Design Graphique',es:'Diseño Gráfico',ht:'Design Grafik'}, icon:'🎨' },
   { id:'fb-ads', slug:'facebook-instagram-ads', name:{en:'Facebook & Instagram Ads',fr:'Publicités Facebook & Instagram',es:'Anuncios Facebook e Instagram',ht:'Piblisite Facebook & Instagram'}, icon:'📱' },
   { id:'tiktok-ads', slug:'tiktok-advertising', name:{en:'TikTok Advertising',fr:'Publicité TikTok',es:'Publicidad TikTok',ht:'Piblisite TikTok'}, icon:'🎵' },
+  { id:'jeen-ads', slug:'jeen-ads', name:{en:'Jeen Ads',fr:'Jeen Ads',es:'Jeen Ads',ht:'Jeen Ads'}, icon:'📺' },
 ];
 const services: Service[] = [
   { id:'web-1', slug:'business-website', categoryId:'web-dev', name:{en:'Business Website',fr:'Site Vitrine',es:'Sitio Empresarial',ht:'Sit Biznis'}, shortDesc:{en:'Modern responsive business website',fr:'Site vitrine moderne et responsive',es:'Sitio moderno y responsivo',ht:'Sit biznis modèn ak responsif'}, description:{en:'Professional business website with modern design, responsive layout, SEO optimization and contact forms.',fr:'Site web professionnel avec design moderne, responsive, SEO et formulaires de contact.',es:'Sitio web profesional con diseño moderno y SEO.',ht:'Sit wèb pwofesyonèl ak design modèn ak SEO.'}, price:350, currency:'USD', originalPrice:500, image:'web', badge:'Popular', rating:4.8, reviews:24, featured:true, bestSeller:true, newArrival:false, deliveryDays:14, provisional:true },
@@ -42,6 +43,9 @@ const services: Service[] = [
   { id:'gd-1', slug:'logo-design', categoryId:'graphic-design', name:{en:'Logo Design',fr:'Design de Logo',es:'Diseño de Logo',ht:'Design Logo'}, shortDesc:{en:'Custom professional logo',fr:'Logo professionnel personnalisé',es:'Logo profesional personalizado',ht:'Logo pwofesyonèl pèsonalize'}, description:{en:'Custom professional logo design with multiple concepts and revisions.',fr:'Design de logo personnalisé avec plusieurs concepts.',es:'Logo personalizado con múltiples conceptos.',ht:'Design logo pèsonalize ak plizyè konsèp.'}, price:120, currency:'USD', originalPrice:180, image:'logo', badge:'Popular', rating:4.9, reviews:48, featured:true, bestSeller:true, newArrival:false, deliveryDays:5, provisional:true },
   { id:'fb-1', slug:'fb-ads-starter', categoryId:'fb-ads', name:{en:'Facebook Ads Starter',fr:'Pack Pub Facebook Starter',es:'Pack Anuncios Facebook',ht:'Pak Pib Facebook'}, shortDesc:{en:'Complete FB ads setup - 1 month',fr:'Configuration pub Facebook - 1 mois',es:'Configuración anuncios FB - 1 mes',ht:'Konfigirasyon pib Facebook - 1 mwa'}, description:{en:'Complete Facebook advertising setup for 1 month.',fr:'Configuration complète publicité Facebook 1 mois.',es:'Configuración completa de publicidad Facebook.',ht:'Konfigirasyon konplè piblisite Facebook 1 mwa.'}, price:200, currency:'USD', image:'fb-ads', badge:'Starter', rating:4.7, reviews:33, featured:true, bestSeller:true, newArrival:false, deliveryDays:3 },
   { id:'tt-1', slug:'tiktok-ads-basic', categoryId:'tiktok-ads', name:{en:'TikTok Ads Basic',fr:'Pub TikTok Basique',es:'Anuncios TikTok Básico',ht:'Pib TikTok Bazik'}, shortDesc:{en:'Basic TikTok ad campaign',fr:'Campagne pub TikTok basique',es:'Campaña TikTok básica',ht:'Kanpay pib TikTok bazik'}, description:{en:'Basic TikTok advertising campaign with video ad creation.',fr:'Campagne publicitaire TikTok avec création vidéo.',es:'Campaña TikTok con creación de video.',ht:'Kanpay piblisite TikTok ak videyo.'}, price:180, currency:'USD', image:'tiktok', rating:4.6, reviews:19, featured:true, bestSeller:false, newArrival:true, deliveryDays:5 },
+  // Jeen Ads - Packs avec estimations (prix en HTG)
+  { id:'jeen-week', slug:'jeen-ads-week', categoryId:'jeen-ads', name:{en:'Jeen Ads - 1 Week Pack',fr:'Jeen Ads - Pack 1 Semaine',es:'Jeen Ads - Pack 1 Semana',ht:'Jeen Ads - Pak 1 Semèn'}, shortDesc:{en:'1 week advertising campaign',fr:'Campagne pub 1 semaine',es:'Campaña publicitaria 1 semana',ht:'Kanpay piblisite 1 semèn'}, description:{en:'1 week Jeen Ads campaign. Estimated reach: 5,000-10,000 views. Includes ad creation and basic targeting.',fr:'Campagne Jeen Ads 1 semaine. Portée estimée : 5 000-10 000 vues. Inclut création pub et ciblage basique.',es:'Campaña Jeen Ads 1 semana. Alcance estimado: 5,000-10,000 vistas.',ht:'Kanpay Jeen Ads 1 semèn. Estimasyon: 5,000-10,000 vwayaj. Gen kreyasyon piblisite ak ciblage bazik.'}, price:1500, currency:'HTG', image:'jeen-week', badge:'1 Week', rating:4.5, reviews:8, featured:true, bestSeller:false, newArrival:true, deliveryDays:7, tags:['jeen','week','advertising'] },
+  { id:'jeen-month', slug:'jeen-ads-month', categoryId:'jeen-ads', name:{en:'Jeen Ads - 1 Month Pack',fr:'Jeen Ads - Pack 1 Mois',es:'Jeen Ads - Pack 1 Mes',ht:'Jeen Ads - Pak 1 Mwa'}, shortDesc:{en:'1 month advertising campaign',fr:'Campagne pub 1 mois',es:'Campaña publicitaria 1 mes',ht:'Kanpay piblisite 1 mwa'}, description:{en:'1 month Jeen Ads campaign. Estimated reach: 25,000-50,000 views. Includes ad creation, advanced targeting and weekly reports.',fr:'Campagne Jeen Ads 1 mois. Portée estimée : 25 000-50 000 vues. Inclut création pub, ciblage avancé et rapports hebdomadaires.',es:'Campaña Jeen Ads 1 mes. Alcance estimado: 25,000-50,000 vistas.',ht:'Kanpay Jeen Ads 1 mwa. Estimasyon: 25,000-50,000 vwayaj. Gen kreyasyon piblisite, ciblage avanse ak rapò chak semèn.'}, price:5000, currency:'HTG', image:'jeen-month', badge:'1 Month', rating:4.7, reviews:12, featured:true, bestSeller:true, newArrival:false, deliveryDays:30, tags:['jeen','month','advertising'] },
 ];
 
 // ============ CONTEXTS ============
@@ -68,8 +72,11 @@ function AuthProvider({ children }: { children: ReactNode }) {
 const useAuth = () => useContext(AuthCtx);
 
 // ============ SERVICE CARD ============
-const gradients: Record<string,string> = { web:'linear-gradient(135deg,#1a1a2e,#0f3460)', ecommerce:'linear-gradient(135deg,#0f3460,#e94560)', landing:'linear-gradient(135deg,#2d3436,#636e72)', visa:'linear-gradient(135deg,#00b894,#00cec9)', cv:'linear-gradient(135deg,#2d3436,#dfe6e9)', 'social-kit':'linear-gradient(135deg,#e84393,#fd79a8)', logo:'linear-gradient(135deg,#d4a017,#f5e08a)', 'fb-ads':'linear-gradient(135deg,#1877f2,#42a5f5)', tiktok:'linear-gradient(135deg,#010101,#ee1d52)' };
-const catIcons: Record<string,string> = { 'web-dev':'🌐','visa-assist':'💳','cv-career':'📄',templates:'📋','graphic-design':'🎨','fb-ads':'📱','tiktok-ads':'🎵' };
+// Taux de change BRH officiel (Banque de la République d'Haïti)
+const BRH_RATE = 130.87; // 1 USD = 130.87 HTG
+
+const gradients: Record<string,string> = { web:'linear-gradient(135deg,#1a1a2e,#0f3460)', ecommerce:'linear-gradient(135deg,#0f3460,#e94560)', landing:'linear-gradient(135deg,#2d3436,#636e72)', visa:'linear-gradient(135deg,#00b894,#00cec9)', cv:'linear-gradient(135deg,#2d3436,#dfe6e9)', 'social-kit':'linear-gradient(135deg,#e84393,#fd79a8)', logo:'linear-gradient(135deg,#d4a017,#f5e08a)', 'fb-ads':'linear-gradient(135deg,#1877f2,#42a5f5)', tiktok:'linear-gradient(135deg,#010101,#ee1d52)', 'jeen-week':'linear-gradient(135deg,#ff6b35,#ffa500)', 'jeen-month':'linear-gradient(135deg,#ff4500,#ff8c00)' };
+const catIcons: Record<string,string> = { 'web-dev':'🌐','visa-assist':'💳','cv-career':'📄',templates:'📋','graphic-design':'🎨','fb-ads':'📱','tiktok-ads':'🎵','jeen-ads':'📺' };
 
 function ServiceCard({ service, index=0 }: { service: Service; index?: number }) {
   const { addToCart } = useCart();
@@ -369,6 +376,46 @@ function CheckoutPage() {
   const [method, setMethod] = useState<'moncash'|'natcash'|'carte'>('moncash');
   const [processing, setProcessing] = useState(false);
   const [complete, setComplete] = useState(false);
+
+  // Calcul du total avec conversion automatique selon le mode de paiement
+  const calculateTotal = () => {
+    let totalUSD = 0;
+    let totalHTG = 0;
+    
+    items.forEach((item: any) => {
+      const price = item.service.price;
+      const currency = item.service.currency;
+      const qty = item.quantity;
+      
+      if (currency === 'USD') {
+        totalUSD += price * qty;
+      } else {
+        totalHTG += price * qty;
+      }
+    });
+    
+    // Si paiement par carte, tout en USD
+    if (method === 'carte') {
+      const htgToUSD = totalHTG / BRH_RATE;
+      return {
+        amount: totalUSD + htgToUSD,
+        currency: 'USD',
+        display: `$${(totalUSD + htgToUSD).toFixed(2)} USD`
+      };
+    }
+    
+    // Si paiement par MonCash/NatCash, tout en HTG
+    const usdToHTG = totalUSD * BRH_RATE;
+    const finalHTG = totalHTG + usdToHTG;
+    return {
+      amount: finalHTG,
+      currency: 'HTG',
+      display: `${Math.round(finalHTG).toLocaleString()} HTG`
+    };
+  };
+
+  const paymentTotal = calculateTotal();
+
   if (!isAuthenticated) { navigate('/login'); return null; }
   if (items.length===0 && !complete) { navigate('/cart'); return null; }
   if (complete) return <main className="pt-24 min-h-screen flex items-center justify-center"><div className="text-center"><div className="w-20 h-20 rounded-full bg-green-500/10 flex items-center justify-center mx-auto mb-6"><CheckCircle size={40} className="text-green-400"/></div><h1 className="text-3xl font-bold text-white mb-3">{t('common.success')}</h1><p className="text-white/50 mb-8">Order placed successfully!</p><div className="space-y-3"><button onClick={()=>navigate('/dashboard')} className="btn-primary w-full">View Orders</button><button onClick={()=>navigate('/shop')} className="btn-ghost w-full">Continue Shopping</button></div></div></main>;
@@ -397,7 +444,11 @@ function CheckoutPage() {
           <div className="p-6 bg-luxury-gray rounded-2xl border border-white/10 space-y-4">
             <h3 className="text-lg font-semibold text-white">Summary</h3>
             <div className="space-y-2">{items.map((i: any)=><div key={i.service.id} className="flex justify-between text-sm"><span className="text-white/60 truncate mr-2">{i.service.name[lang as keyof typeof i.service.name]||i.service.name.en} ×{i.quantity}</span><span className="text-white">${(i.service.price*i.quantity).toFixed(2)}</span></div>)}</div>
-            <div className="border-t border-white/10 pt-3 flex justify-between font-bold text-lg"><span className="text-white">{t('cart.total')}</span><span className="text-gold-400">${total.toFixed(2)}</span></div>
+            <div className="border-t border-white/10 pt-3 space-y-1">
+              <div className="flex justify-between text-xs text-white/40"><span>Taux BRH</span><span>1 USD = {BRH_RATE} HTG</span></div>
+              <div className="flex justify-between text-xs text-white/40"><span>Mode</span><span>{method==='carte'?'Carte → USD':'MonCash/NatCash → HTG'}</span></div>
+            </div>
+            <div className="border-t border-white/10 pt-3 flex justify-between font-bold text-lg"><span className="text-white">{t('cart.total')}</span><span className="text-gold-400">{paymentTotal.display}</span></div>
             <button type="submit" disabled={processing} className="btn-primary w-full flex items-center justify-center gap-2 disabled:opacity-50">{processing?<><Loader2 size={18} className="animate-spin"/>Processing...</>:<><Shield size={18}/>{t('checkout.place')}</>}</button>
           </div>
         </form>
