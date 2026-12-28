@@ -78,13 +78,21 @@ function ServiceCard({ service, index=0 }: { service: Service; index?: number })
   const { lang } = useI18n();
   const name = service.name[lang] || service.name.en;
   const shortDesc = service.shortDesc[lang] || service.shortDesc.en;
+  const icon = catIcons[service.categoryId]||'📦';
   return (
     <div className="card-premium group" style={{animationDelay:`${index*0.1}s`}}>
       <Link to={`/service/${service.slug}`} className="block relative overflow-hidden">
         <div className="aspect-[16/10] relative" style={{background:gradients[service.image]||'linear-gradient(135deg,#1a1a1a,#2a2a2a)'}}>
           <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-all" />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <span className="text-5xl opacity-30 group-hover:opacity-50 group-hover:scale-110 transition-all">{catIcons[service.categoryId]||'📦'}</span>
+          <div className="absolute inset-0 flex flex-col items-center justify-center p-4">
+            <span className="text-6xl mb-2 group-hover:scale-110 transition-transform">{icon}</span>
+            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4">
+              <h4 className="text-white font-bold text-sm line-clamp-1 mb-1">{name}</h4>
+              <div className="flex items-center justify-between">
+                <span className="text-gold-400 font-bold">${service.price} <span className="text-xs text-white/60">{service.currency}</span></span>
+                {service.originalPrice && <span className="text-xs text-white/40 line-through">${service.originalPrice}</span>}
+              </div>
+            </div>
           </div>
           {service.badge && <span className="absolute top-3 left-3 px-3 py-1 bg-gold-500 text-luxury-black text-xs font-bold rounded-full">{service.badge}</span>}
         </div>
@@ -142,6 +150,25 @@ function Header() {
 }
 
 // ============ FOOTER ============
+function WhatsAppButton() {
+  return (
+    <a
+      href="https://wa.me/50940593573"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 hover:bg-green-600 rounded-full flex items-center justify-center shadow-2xl shadow-green-500/30 transition-all hover:scale-110 group"
+      aria-label="Support WhatsApp"
+    >
+      <svg className="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      <span className="absolute right-full mr-3 px-3 py-2 bg-luxury-gray text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-xl">
+        Support WhatsApp
+      </span>
+    </a>
+  );
+}
+
 function Footer() {
   const { t } = useI18n();
   return (
@@ -152,12 +179,16 @@ function Footer() {
             <Link to="/" className="flex items-center gap-2"><div className="w-10 h-10 rounded-xl bg-gradient-to-br from-green-400 via-teal-400 to-blue-600 flex items-center justify-center font-bold text-white text-lg">K</div><div><span className="text-lg font-bold text-white">KWASANS</span><span className="text-lg font-bold text-gradient-gold ml-1">DIJITAL</span></div></Link>
             <p className="text-white/50 text-sm">{t('footer.tagline')}</p>
             <p className="text-gold-400 text-sm italic">"{t('slogan')}"</p>
-            <div className="flex gap-3"><a href="#" className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-white/60 hover:text-gold-400 transition-all"><Facebook size={16}/></a><a href="#" className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-white/60 hover:text-gold-400 transition-all"><Instagram size={16}/></a><a href="#" className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-white/60 hover:text-gold-400 transition-all"><Twitter size={16}/></a></div>
+            <div className="flex gap-3">
+              <a href="https://wa.me/50940593573" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-white/60 hover:text-green-400 hover:border-green-500/50 transition-all"><svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-white/60 hover:text-gold-400 hover:border-gold-500/50 transition-all"><Facebook size={16}/></a>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-white/60 hover:text-gold-400 hover:border-gold-500/50 transition-all"><Instagram size={16}/></a>
+            </div>
           </div>
           <div><h4 className="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Services</h4><ul className="space-y-2.5">{categories.slice(0,5).map(c=><li key={c.id}><Link to={`/shop?category=${c.slug}`} className="text-white/50 hover:text-gold-400 text-sm transition-colors">{c.name.en}</Link></li>)}</ul></div>
-          <div><h4 className="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Links</h4><ul className="space-y-2.5"><li><Link to="/about" className="text-white/50 hover:text-gold-400 text-sm">{t('nav.about')}</Link></li><li><Link to="/blog" className="text-white/50 hover:text-gold-400 text-sm">{t('nav.blog')}</Link></li><li><Link to="/contact" className="text-white/50 hover:text-gold-400 text-sm">{t('nav.contact')}</Link></li></ul></div>
+          <div><h4 className="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Links</h4><ul className="space-y-2.5"><li><Link to="/about" className="text-white/50 hover:text-gold-400 text-sm">{t('nav.about')}</Link></li><li><Link to="/blog" className="text-white/50 hover:text-gold-400 text-sm">{t('nav.blog')}</Link></li><li><Link to="/contact" className="text-white/50 hover:text-gold-400 text-sm">{t('nav.contact')}</Link></li><li><Link to="/collections" className="text-white/50 hover:text-gold-400 text-sm">{t('nav.collections')}</Link></li><li><Link to="/offers" className="text-white/50 hover:text-gold-400 text-sm">{t('nav.offers')}</Link></li></ul></div>
           <div className="space-y-4">
-            <div><h4 className="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Contact</h4><ul className="space-y-3"><li className="flex items-center gap-2 text-white/50 text-sm"><Mail size={14} className="text-gold-400"/>support@kwasans.com</li><li className="flex items-center gap-2 text-white/50 text-sm"><Phone size={14} className="text-gold-400"/>+509 XXXX XXXX</li><li className="flex items-center gap-2 text-white/50 text-sm"><MapPin size={14} className="text-gold-400"/>Haiti</li></ul></div>
+            <div><h4 className="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Contact</h4><ul className="space-y-3"><li><a href="mailto:kwasansdijital@gmail.com" className="flex items-center gap-2 text-white/50 hover:text-gold-400 text-sm transition-colors"><Mail size={14} className="text-gold-400"/>kwasansdijital@gmail.com</a></li><li><a href="https://wa.me/50940593573" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-white/50 hover:text-green-400 text-sm transition-colors"><Phone size={14} className="text-green-400"/>+509 4059 3573</a></li><li className="flex items-center gap-2 text-white/50 text-sm"><MapPin size={14} className="text-gold-400"/>Haiti</li></ul></div>
             <div><h4 className="text-white font-semibold mb-3 text-sm uppercase tracking-wider">Newsletter</h4><form className="flex gap-2" onSubmit={e=>e.preventDefault()}><input type="email" placeholder="Email" className="input-premium text-sm flex-1"/><button type="submit" className="btn-primary text-sm px-4">OK</button></form></div>
           </div>
         </div>
@@ -177,7 +208,12 @@ function HomePage() {
     <main>
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-luxury-black via-luxury-dark to-luxury-black"/>
-        <div className="absolute inset-0 opacity-30"><div className="absolute top-1/4 left-1/4 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl animate-pulse"/><div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-green-500/5 rounded-full blur-3xl animate-pulse"/></div>
+        <div className="absolute inset-0 opacity-30">
+          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-green-500/20 rounded-full blur-3xl animate-pulse"/>
+          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-pulse" style={{animationDelay:'1s'}}/>
+          <div className="absolute top-1/2 left-1/2 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl animate-pulse" style={{animationDelay:'2s'}}/>
+        </div>
+        <div className="absolute inset-0 opacity-10" style={{backgroundImage:'radial-gradient(circle at 2px 2px, rgba(0,255,150,0.3) 1px, transparent 0)',backgroundSize:'50px 50px'}}/>
         <div className="container-premium relative z-10 text-center py-32">
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-gold-500/10 border border-gold-500/20 rounded-full mb-8"><Sparkles size={14} className="text-gold-400"/><span className="text-sm text-gold-400 font-medium">Premium Digital Solutions</span></div>
           <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">{t('hero.title')}</h1>
@@ -563,6 +599,7 @@ export default function App() {
                 </Routes>
               </div>
               <Footer/>
+              <WhatsAppButton/>
             </div>
           </BrowserRouter>
         </CartProvider>
