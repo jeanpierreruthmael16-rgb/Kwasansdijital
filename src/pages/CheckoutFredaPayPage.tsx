@@ -15,7 +15,7 @@ export default function CheckoutFredaPayPage() {
   });
 
   // Configuration API (à remplacer par votre URL backend)
-  const API_URL = import.meta.env.VITE_API_URL || '/api/payment.php';
+  const API_URL = '/backend/api/payment.php';
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -24,7 +24,7 @@ export default function CheckoutFredaPayPage() {
 
     try {
       // Préparer les données pour l'API
-      const paymentData = {
+      const paymentData: any = {
         amount: formData.amount,
         method: paymentMethod,
         reference: `KD-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
@@ -33,10 +33,9 @@ export default function CheckoutFredaPayPage() {
         customer_email: formData.email,
       };
 
-      // Ajouter le téléphone pour moncash_ussd
+      // Ajouter le téléphone pour moncash/natcash
       if (paymentMethod === 'moncash' || paymentMethod === 'natcash') {
         paymentData.phone = formData.phone.replace(/\s/g, '');
-        paymentData.method = paymentMethod;
       }
 
       // Appeler notre API backend
