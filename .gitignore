@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+backend/vendor/
+
+# Build output
+dist/
+backend/public/build/
+
+# Environment variables
+.env
+.env.local
+.env.production
+backend/.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+backend/logs/
+backend/api/*.txt
+
+# Testing
+coverage/
+.phpunit.result.cache
+
+# Misc
+.cache/
+.temp/
+backend/storage/*.log
+.next/
+build/
